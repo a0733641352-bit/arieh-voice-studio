@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101522"><title>Arieh Voice Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#141c2e;--panel2:#1b2740;--line:#2a3854;--txt:#eef3ff;--muted:#9eacc5;--accent:#70d6c3;--blue:#7da7ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1b3150 0,transparent 38%),var(--bg);color:var(--txt);font-family:Arial,Heebo,sans-serif;min-height:100vh}
+header{padding:25px max(20px,calc((100% - 1150px)/2));border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:13px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,var(--accent),var(--blue));display:grid;place-items:center;color:#07111e;font-size:25px;font-weight:900}.brand h1{font-size:22px;margin:0}.brand p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.wrap{max-width:1150px;margin:30px auto;padding:0 20px}.hero{margin-bottom:24px}.hero h2{font-size:clamp(25px,4vw,38px);margin:0 0 9px}.hero p{color:var(--muted);margin:0;line-height:1.6}
+.tabs{display:flex;gap:9px;flex-wrap:wrap;margin:22px 0}.tab,button,.filebtn{border:1px solid var(--line);background:var(--panel2);color:var(--txt);padding:11px 17px;border-radius:11px;cursor:pointer;font-weight:700}.tab.active,.primary{background:var(--accent);color:#071a20;border-color:transparent}.tab:hover,button:hover,.filebtn:hover{filter:brightness(1.12)}
+.panel{background:linear-gradient(145deg,#172239,#111a2b);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 16px 45px #0003}.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}.field{margin-bottom:17px}label{display:block;font-weight:700;margin-bottom:9px;font-size:14px}.hint{color:var(--muted);font-size:12px;margin-top:7px;line-height:1.5}
+textarea,select,input[type=text]{width:100%;background:#0b1323;border:1px solid var(--line);border-radius:11px;color:var(--txt);padding:13px;font:inherit;outline:none}textarea{min-height:235px;resize:vertical;line-height:1.8}select{height:44px}textarea:focus,select:focus{border-color:var(--accent)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.actions button{flex:1;min-width:100px}.range-line{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-bottom:6px}.range{width:100%;accent-color:var(--accent)}
+.status{margin-top:14px;padding:12px;border-radius:10px;background:#0b1323;color:var(--muted);font-size:13px;min-height:42px}.status.good{color:var(--accent)}.status.bad{color:#ffb4a8}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:15px}.stat{background:#0b1323;border:1px solid var(--line);padding:12px;border-radius:12px;text-align:center}.stat b{font-size:19px;display:block}.stat span{font-size:11px;color:var(--muted)}
+.hidden{display:none!important}.tonegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.tone{padding:15px;background:#0b1323;border:1px solid var(--line);border-radius:13px}.tone h3{margin:0 0 12px;font-size:15px}.tone button{width:100%;margin-top:10px}.footer{color:var(--muted);font-size:12px;text-align:center;padding:30px 15px;line-height:1.7}
+.badge{font-size:11px;color:var(--accent);border:1px solid #39796e;padding:5px 9px;border-radius:30px}
+@media(max-width:780px){.grid{grid-template-columns:1fr}.panel{padding:16px}.tonegrid{grid-template-columns:1fr}header{padding:18px 20px}}
+</style></head>
+<body>
+<header><div class="brand"><div class="logo">A</div><div><h1>Arieh Voice Studio</h1><p>אולפן קריינות וצלילים אישי</p></div></div><span class="badge">עובד מקומית בדפדפן</span></header>
+<main class="wrap">
+<section class="hero"><h2>הופכים טקסט לקול.</h2><p>כלי קריינות בעברית עם קולות המחשב, שליטה בקצב ובטון, ונגן ליצירת צלילים וביפים. ללא התקנה וללא שרת.</p></section>
+<nav class="tabs"><button class="tab active" data-tab="voice">🎙️ קריינות</button><button class="tab" data-tab="sounds">〰️ צלילים וביפים</button><button class="tab" data-tab="help">ⓘ מידע והורדה</button></nav>
+<section id="voice" class="tabpage">
+<div class="grid"><div class="panel">
+<div class="field"><label for="text">הטקסט להקראה</label><textarea id="text" placeholder="כתוב כאן את הטקסט שברצונך להקריא...">שלום וברוכים הבאים לאולפן הקריינות של אריה.</textarea><div class="hint">אפשר להדביק טקסט ארוך או לטעון קובץ TXT.</div></div>
+<div class="row"><label class="filebtn" style="text-align:center">📄 טעינת קובץ טקסט<input id="file" type="file" accept=".txt,text/plain" hidden></label><button id="clear">ניקוי הטקסט</button></div>
+<div class="actions"><button class="primary" id="speak">▶ הפעל קריינות</button><button id="pause">Ⅱ השהה</button><button id="stop">■ עצור</button></div><div id="voiceStatus" class="status">מוכן להקראה. בחר קול ולחץ על הפעלה.</div>
+<div class="statgrid"><div class="stat"><b id="chars">0</b><span>תווים</span></div><div class="stat"><b id="words">0</b><span>מילים</span></div><div class="stat"><b id="duration">0:00</b><span>זמן משוער</span></div></div>
+</div>
+<aside class="panel">
+<div class="field"><label for="voices">בחירת קול מהמחשב</label><select id="voices"><option>טוען קולות...</option></select><div class="hint">הקולות הזמינים נקבעים לפי מערכת ההפעלה והדפדפן. לא בכל מחשב קיים קול עברי.</div></div>
+<div class="field"><div class="range-line"><label for="rate">מהירות דיבור</label><b id="rateVal">1.0×</b></div><input class="range" id="rate" type="range" min=".5" max="2" step=".1" value="1"></div>
+<div class="field"><div class="range-line"><label for="pitch">גובה קול</label><b id="pitchVal">1.0</b></div><input class="range" id="pitch" type="range" min=".5" max="2" step=".1" value="1"></div>
+<div class="field"><div class="range-line"><label for="volume">עוצמת קול</label><b id="volumeVal">100%</b></div><input class="range" id="volume" type="range" min="0" max="1" step=".05" value="1"></div>
+<div class="hint">הערה: הקריינות משתמשת במנוע הדיבור המובנה של הדפדפן. האתר אינו שולח את הטקסט לשרת.</div>
+</aside></div>
+</section>
+<section id="sounds" class="tabpage hidden"><div class="panel"><h2 style="margin-top:0">מעבדת צלילים וביפים</h2><p class="hint">בחר צליל, שנה את הפרמטרים והאזן. ניתן להוריד את הצליל שנוצר כקובץ WAV.</p>
+<div class="tonegrid">
+<div class="tone"><h3>ביפ קצר</h3><p class="hint">צליל התראה נקי.</p><button class="primary" data-tone="beep">▶ השמע ביפ</button></div>
+<div class="tone"><h3>ביפ כפול</h3><p class="hint">שני צלילים עוקבים.</p><button data-tone="double">▶ השמע ביפ כפול</button></div>
+<div class="tone"><h3>צליל אישור</h3><p class="hint">רצף עולה.</p><button data-tone="success">▶ השמע אישור</button></div>
+<div class="tone"><h3>צליל התראה</h3><p class="hint">רצף יורד.</p><button data-tone="alert">▶ השמע התראה</button></div>
+</div><hr style="border-color:var(--line);margin:22px 0">
+<div class="grid"><div class="field"><label for="freq">תדר בסיס: <span id="freqVal">880</span> Hz</label><input class="range" id="freq" type="range" min="100" max="2000" step="10" value="880"></div><div class="field"><label for="dur">משך: <span id="durVal">0.5</span> שניות</label><input class="range" id="dur" type="range" min=".1" max="3" step=".1" value=".5"></div></div>
+<div class="actions"><button class="primary" id="customPlay">▶ השמע צליל מותאם</button><button id="downloadWav">⬇ הורד WAV</button></div><div id="soundStatus" class="status">הצלילים נוצרים במחשב שלך.</div>
+</div></section>
+<section id="help" class="tabpage hidden"><div class="panel"><h2 style="margin-top:0">הפעלה במחשב</h2><ol style="line-height:2"><li>לחץ על Code ואז Download ZIP במאגר GitHub.</li><li>חלץ את קובץ ה-ZIP לתיקייה במחשב.</li><li>פתח את הקובץ <b>index.html</b> באמצעות Chrome או Edge.</li><li>אין צורך בהתקנה, שרת או חיבור לאינטרנט לאחר ההורדה.</li></ol><h3>מה כלול?</h3><ul style="line-height:2"><li>הקראת טקסט באמצעות קולות המחשב.</li><li>בחירת קול, מהירות, גובה ועוצמה.</li><li>יצירת ביפים ואפקטים והורדתם כ-WAV.</li><li>טעינת קובצי TXT.</li></ul><h3>הערה חשובה על קובצי קריינות</h3><p style="line-height:1.8;color:var(--muted)">הדפדפן משמיע קריינות באמצעות מנוע הדיבור של המחשב, אך אינו מספק דרך אחידה להקליט ולייצא את הדיבור לקובץ MP3 או WAV. הורדת WAV זמינה כרגע לצלילים שנוצרים באולפן. אפשר להוסיף בהמשך חיבור לשירות קריינות חיצוני שתומך ביצוא קובצי שמע.</p><a href="https://github.com/a0733641352-bit/arieh-voice-studio" target="_blank" rel="noopener" style="color:var(--accent)">פתיחת המאגר ב-GitHub ↗</a></div></section>
+</main><footer class="footer">Arieh Voice Studio · גרסה 1.0<br>הקריינות והצלילים נוצרים מקומית במכשיר. זמינות הקולות תלויה במערכת ההפעלה.</footer>
+<script>
+const $=id=>document.getElementById(id);let voices=[],audioCtx=null;
+function status(id,msg,kind=''){const el=$(id);el.textContent=msg;el.className='status '+kind}
+function loadVoices(){voices=speechSynthesis.getVoices();const sel=$('voices');sel.innerHTML='';if(!voices.length){sel.innerHTML='<option value="">לא נמצאו קולות זמינים</option>';return}voices.forEach((v,i)=>{const o=document.createElement('option');o.value=i;o.textContent=v.name+' ('+v.lang+')'+(v.default?' – ברירת מחדל':'');sel.append(o)});const he=voices.findIndex(v=>v.lang.toLowerCase().startsWith('he'));if(he>=0)sel.value=he}
+if('speechSynthesis'in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}else status('voiceStatus','הדפדפן אינו תומך בהקראת טקסט.','bad');
+function stats(){const t=$('text').value;const w=t.trim()?t.trim().split(/\s+/).length:0;$('chars').textContent=t.length;$('words').textContent=w;const sec=Math.round(w/2.4);$('duration').textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')}
+$('text').addEventListener('input',stats);stats();
+$('rate').oninput=e=>$('rateVal').textContent=Number(e.target.value).toFixed(1)+'×';$('pitch').oninput=e=>$('pitchVal').textContent=Number(e.target.value).toFixed(1);$('volume').oninput=e=>$('volumeVal').textContent=Math.round(e.target.value*100)+'%';
+$('speak').onclick=()=>{const text=$('text').value.trim();if(!text)return status('voiceStatus','יש להזין טקסט לפני ההקראה.','bad');if(!('speechSynthesis'in window))return status('voiceStatus','הדפדפן אינו תומך בהקראה.','bad');speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);const v=voices[Number($('voices').value)];if(v)u.voice=v;u.rate=+$('rate').value;u.pitch=+$('pitch').value;u.volume=+$('volume').value;u.onstart=()=>status('voiceStatus','הקריינות פועלת כעת.','good');u.onend=()=>status('voiceStatus','ההקראה הסתיימה.','good');u.onerror=e=>status('voiceStatus','שגיאה בהקראה: '+e.error,'bad');speechSynthesis.speak(u)};
+$('pause').onclick=()=>{if(speechSynthesis.speaking){speechSynthesis.pause();status('voiceStatus','הקריינות הושהתה.')}};$('stop').onclick=()=>{speechSynthesis.cancel();status('voiceStatus','הקריינות נעצרה.')}};$('clear').onclick=()=>{$('text').value='';stats();status('voiceStatus','הטקסט נוקה.')};
+$('file').onchange=async e=>{const f=e.target.files[0];if(f){$('text').value=await f.text();stats();status('voiceStatus','הקובץ נטען בהצלחה.','good')}};
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.tabpage').forEach(x=>x.classList.toggle('hidden',x.id!==b.dataset.tab))});
+$('freq').oninput=e=>$('freqVal').textContent=e.target.value;$('dur').oninput=e=>$('durVal').textContent=e.target.value;
+function ctx(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx}
+function playSequence(seq){const c=ctx(),now=c.currentTime;seq.forEach(([f,d,offset=0])=>{const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f;o.connect(g);g.connect(c.destination);const s=now+offset;g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(.22,s+.012);g.gain.setValueAtTime(.22,s+Math.max(.02,d-.025));g.gain.exponentialRampToValueAtTime(.0001,s+d);o.start(s);o.stop(s+d+.01)});status('soundStatus','הצליל מושמע.','good')}
+const patterns={beep:[[880,.35]],double:[[880,.18,0],[880,.18,.27]],success:[[523,.16,0],[659,.16,.18],[784,.3,.36]],alert:[[880,.2,0],[620,.2,.24],[440,.3,.48]]};
+document.querySelectorAll('[data-tone]').forEach(b=>b.onclick=()=>playSequence(patterns[b.dataset.tone]));$('customPlay').onclick=()=>playSequence([[+$('freq').value,+$('dur').value]]);
+function makeWav(freq,duration){const sr=44100,n=Math.floor(sr*duration),buf=new ArrayBuffer(44+n*2),v=new DataView(buf);const write=(o,s)=>[...s].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));write(0,'RIFF');v.setUint32(4,36+n*2,true);write(8,'WAVE');write(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);write(36,'data');v.setUint32(40,n*2,true);for(let i=0;i<n;i++){const t=i/sr,edge=Math.min(1,t/.012,(duration-t)/.025);const sample=Math.sin(2*Math.PI*freq*t)*Math.max(0,edge)*.65;v.setInt16(44+i*2,Math.max(-1,Math.min(1,sample))*32767,true)}return new Blob([buf],{type:'audio/wav'})}
+$('downloadWav').onclick=()=>{const blob=makeWav(+$('freq').value,+$('dur').value),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='arieh-tone.wav';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);status('soundStatus','קובץ WAV הורד בהצלחה.','good')};
+</script></body></html>
