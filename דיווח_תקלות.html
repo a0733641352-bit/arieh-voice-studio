@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f0e8">
+<title>דיווח תקלות — Arieh Voice Studio</title>
+<style>
+:root{--paper:#f4f0e8;--ink:#201c2b;--muted:#777181;--purple:#6245b5;--purple2:#8068d3;--orange:#f18a5b;--line:#ded8cd;--white:#fffefa;--mint:#dcefe7;--red:#a34d3e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,"Heebo",sans-serif;min-height:100vh}button,input,textarea{font:inherit}button{cursor:pointer}
+.topbar{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 max(18px,calc((100% - 1250px)/2));border-bottom:1px solid var(--line);background:#f8f5ef;position:sticky;top:0;z-index:10}.brand{display:flex;align-items:center;gap:12px}.brandmark{width:42px;height:42px;background:var(--ink);color:white;border-radius:14px;display:grid;place-items:center;font-size:21px;box-shadow:5px 5px 0 var(--orange)}.brandname{font-weight:900;font-size:17px}.brandtag{font-size:10px;color:var(--muted)}.version{background:var(--mint);color:#28624b;border:1px solid #b6d8c7;border-radius:20px;padding:7px 12px;font-size:11px;font-weight:800}
+.shell{max-width:1250px;margin:auto;padding:28px 22px 60px}.hero{background:var(--ink);color:white;border-radius:23px;padding:27px 32px;display:flex;justify-content:space-between;align-items:center;gap:18px}.eyebrow{font-size:10px;color:#f4a47c;font-weight:900;letter-spacing:1.5px;margin-bottom:8px}.hero h1{font-size:clamp(25px,4vw,38px);margin:0 0 7px}.hero p{margin:0;color:#c6c0d0;font-size:13px;line-height:1.7}.hero-mark{font-size:55px;color:#b6a4ed;opacity:.9;padding:0 20px}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:18px 0}.toolbar .spacer{flex:1}.btn{border:1px solid #e0d9e9;background:#f3effa;color:#4e3a87;padding:10px 14px;border-radius:11px;font-weight:800;font-size:12px}.btn:hover{filter:brightness(.97);transform:translateY(-1px)}.btn.primary{background:var(--purple);color:white;border-color:var(--purple)}.btn.orange{background:var(--orange);color:#271b1a;border-color:var(--orange)}.btn.ghost{background:var(--white)}.btn.danger{background:#fff0ed;color:var(--red);border-color:#f1c8bd}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.namebox{display:flex;align-items:center;gap:8px;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:5px 10px}.namebox label{font-size:11px;color:var(--muted);font-weight:800}.namebox input{border:0;outline:0;background:transparent;width:145px;color:var(--ink);font-size:12px}
+.summary{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:18px}.stat{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-width:105px}.stat b{display:block;font-size:19px}.stat span{font-size:10px;color:var(--muted)}
+.tabs{display:flex;gap:7px;overflow:auto;padding:6px;background:#eae5dc;border-radius:14px;margin-bottom:15px}.tabbtn{white-space:nowrap;border:0;background:transparent;color:#696375;padding:10px 14px;border-radius:10px;font-size:12px;font-weight:800}.tabbtn.active{background:var(--purple);color:white}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 7px 25px #3d2f1a08}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:2px 2px 12px}.panelhead h2{font-size:20px;margin:0}.panelhead p{font-size:11px;color:var(--muted);margin:4px 0 0}.count{font-size:10px;color:var(--muted);background:#f5f1e9;border-radius:20px;padding:6px 10px}
+.group{border:1px solid var(--line);border-radius:13px;margin:8px 0;overflow:hidden;background:#fffefa}.group.empty{border-color:#eee9df}.grouphead{display:flex;align-items:center;gap:9px;padding:11px 12px;min-height:52px}.group.empty .grouphead{min-height:39px;padding-top:6px;padding-bottom:6px}.groupname{font-size:12px;font-weight:800;flex:1}.groupmeta{font-size:10px;color:var(--muted)}.group.empty .groupmeta{opacity:.6}.actions{display:flex;gap:6px;flex-wrap:wrap}.smallbtn{border:1px solid #e0d9e9;background:#f3effa;color:#4e3a87;border-radius:9px;padding:7px 10px;font-size:10px;font-weight:900}.smallbtn.improve{background:#fff2e9;color:#85543e;border-color:#f0d8c6}.smallbtn.fold{background:#fffefa;color:#777181}.reports{padding:0 12px 10px}.report{border:1px solid #e8e1d7;background:#faf8f3;border-radius:11px;margin:8px 0;overflow:hidden}.reporthead{display:flex;align-items:center;gap:8px;padding:9px 10px}.kind{font-size:10px;font-weight:900;padding:4px 8px;border-radius:20px;background:#fff0ed;color:var(--red)}.kind.improvement{background:#fff2e9;color:#85543e}.reporttitle{font-size:11px;font-weight:800;flex:1}.reportdate{font-size:10px;color:var(--muted)}.reportbody{padding:0 12px 12px;font-size:12px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}.reportbody img{display:block;max-width:min(100%,600px);max-height:360px;object-fit:contain;border-radius:10px;border:1px solid var(--line);margin-top:10px;background:white}.reporttools{display:flex;gap:6px}.reporttools button{border:0;background:transparent;color:#766e80;font-size:10px;font-weight:800;padding:5px}.reporttools button.delete{color:var(--red)}
+.composer{display:none;padding:12px;border-top:1px solid var(--line);background:#f8f5ef}.composer.open{display:block}.composer h3{font-size:13px;margin:0 0 10px}.composer textarea{width:100%;min-height:105px;resize:vertical;border:1px solid #dcd5e5;background:#fffefa;color:var(--ink);border-radius:11px;padding:11px;line-height:1.7;outline:none}.composer textarea:focus,.namebox:focus-within{border-color:var(--purple2);box-shadow:0 0 0 3px #8068d322}.pastehint{font-size:10px;color:var(--muted);margin:7px 0}.preview{display:flex;align-items:flex-start;gap:10px;margin:8px 0}.preview img{max-width:150px;max-height:110px;border-radius:8px;border:1px solid var(--line)}.preview button{border:0;background:#fff0ed;color:var(--red);border-radius:8px;padding:6px 9px;font-size:10px}.composerfoot{display:flex;gap:7px;justify-content:flex-start;flex-wrap:wrap;margin-top:9px}
+.emptymsg{padding:8px 12px;color:#aaa3ad;font-size:10px}
+.toast{position:fixed;bottom:18px;left:18px;z-index:30;background:var(--ink);color:white;padding:12px 14px;border-radius:12px;box-shadow:0 8px 30px #0002;display:none;max-width:min(90vw,480px);font-size:12px}.toast.show{display:flex;align-items:center;gap:12px}.toast button{background:var(--orange);color:#271b1a;border:0;border-radius:8px;padding:7px 10px;font-weight:900}
+.footer{text-align:center;color:#9992a0;font-size:10px;padding:25px 8px}
+@media(max-width:650px){.shell{padding:15px 10px 40px}.hero{padding:22px 18px}.hero-mark{display:none}.topbar{padding:0 12px}.namebox input{width:105px}.grouphead{flex-wrap:wrap}.groupname{min-width:60%}.reportdate{display:none}.panel{padding:10px}.tabs{border-radius:11px}.tabbtn{padding:9px 11px}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="brand"><div class="brandmark">♫</div><div><div class="brandname">ARIEH <span style="color:var(--purple)">VOICE</span></div><div class="brandtag">מערכת דיווח תקלות ושיפורים</div></div></div><span class="version" id="versionBadge">גרסה 1.1.0</span></header>
+<main class="shell">
+<section class="hero"><div><div class="eyebrow">ARIEH VOICE STUDIO · QUALITY DESK</div><h1>דיווח תקלות ושיפורים</h1><p>בחר את המקום המדויק באולפן, תאר מה קרה, והוסף צילום מסך. כל הדיווחים נשמרים במחשב שלך.</p></div><div class="hero-mark">✦</div></section>
+<div class="toolbar">
+ <div class="namebox"><label for="reporter">שם המדווח</label><input id="reporter" type="text" placeholder="השם שלך" autocomplete="name"></div>
+ <span class="spacer"></span>
+ <button class="btn ghost" id="exportJson">גיבוי JSON</button>
+ <button class="btn ghost" id="importJson">ייבוא ומיזוג JSON</button>
+ <input id="jsonFile" type="file" accept=".json,application/json" hidden>
+ <button class="btn primary" id="exportHtml">הורד דוח מלא</button>
+</div>
+<div class="summary"><div class="stat"><b id="totalReports">0</b><span>דיווחים בסך הכול</span></div><div class="stat"><b id="faultCount">0</b><span>תקלות</span></div><div class="stat"><b id="improveCount">0</b><span>הצעות לשיפור</span></div><div class="stat"><b id="imageCount">0</b><span>צילומי מסך</span></div></div>
+<nav class="tabs" id="tabs" aria-label="לשוניות התוכנה"></nav>
+<section class="panel"><div class="panelhead"><div><h2 id="tabTitle"></h2><p id="tabDescription">בחר פריט ודווח על תקלה או שיפור.</p></div><span class="count" id="tabCount"></span></div><div id="items"></div></section>
+<footer class="footer">ARIEH VOICE STUDIO · דיווחים נשמרים מקומית בדפדפן · גרסה <span id="footerVersion">1.1.0</span></footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastText"></span><button id="undoDelete" hidden>בטל מחיקה</button></div>
+<script>
+/* APP_STRUCTURE is the single source of truth for the mirrored application UI.
+   Update APP_VERSION and this structure whenever the application UI changes. */
+const APP_VERSION = "1.1.0";
+const APP_STRUCTURE = {
+ "סרגל עליון ומסגרת האולפן": [
+  "ARIEH VOICE — אולפן קריינות אישי","סביבת עבודה","קוד המקור","כותרת האולפן: מילים שהופכות לקול"
+ ],
+ "אולפן קריינות": [
+  "כותרת: אולפן הקריינות","חיבור Gemini AI — הודעת מצב",
+  "הטקסט להקראה","נקה טקסט","טען קובץ TXT","מונה תווים","מונה מילים","זמן משוער",
+  "האזן בקול המחשב","השהה","עצור","הקלט קול מחשב והורד WAV","הודעת מצב הקראה",
+  "יצירת קריינות AI (GEMINI TTS)","מודל קריינות — Gemini Flash TTS / Gemini Flash-Lite TTS",
+  "קול AI","רענן רשימת קולות","בדיקת חיבור","אופי וסגנון הקריינות",
+  "הפק קריינות ושמור קובץ","הודעת מצב Gemini","נגן קריינות AI","הורדת קובץ שמע",
+  "קול מערכת להפעלה מיידית","פרופיל קריינות — 36 אפשרויות",
+  "כוונון הקול","מהירות דיבור","גובה קול","עוצמת קול","קיצורי דרך",
+  "הפקות אחרונות","לכל ההקלטות","רשימת הפקות אחרונות"
+ ],
+ "מחולל צלילים": [
+  "כותרת: מחולל צלילים","ביפ קצר — השמע ביפ","ביפ כפול — השמע ביפ כפול",
+  "צליל אישור — השמע אישור","צליל התראה — השמע התראה",
+  "ספריית צלילים מורחבת — 240 אפשרויות","קטגוריה","חיפוש","תוצאות הצלילים",
+  "הקודמים","הבאים","תדר בסיס: 880 Hz","משך: 0.5 שניות",
+  "השמע צליל מותאם","הורד WAV","הודעת מצב צלילים",
+  "קטגוריות: התראות, ממשק, משחקים, מדע בדיוני, אווירה, רטרו, קצב, טבע דיגיטלי, הצלחה, טלפון וכריזה",
+  "240 צלילים — 10 קטגוריות, 24 צלילים בכל קטגוריה"
+ ],
+ "הקלטות שלי": [
+  "כותרת: ספריית ההקלטות","רשימת כל ההקלטות השמורות","הורד — בכל כרטיס הקלטה"
+ ],
+ "מידע והפעלה": [
+  "כותרת: מידע והפעלה","הפעלת האולפן","הוראות הורדת הפרויקט וחילוץ הקבצים",
+  "פתיחת index.html בדפדפן","הפעלת שרת Node.js והרשאות Google Cloud",
+  "שמירת קובצי שמע","הורדת קובץ שמע","שמירה בספריית הדפדפן",
+  "חשוב לדעת","מגבלות ייצוא קול המחשב","פתיחת המאגר ב-GitHub"
+ ]
+};
+const STORAGE_KEY = "arieh_voice_studio_issue_reports_v1";
+const PROFILE_NAMES = ["חדשות","רגועה","סמכותית","מהירה","איטית","חמה","רשמית","דרמטית","שירותית","פרסומית","לימודית","סיפורית","טלפונית","תיעודית","חגיגית","שקטה","נמרצת","מקצועית","ידידותית","עמוקה","בהירה","מוקפדת","תמציתית","מרגיעה","כרוז","מדריך","אולפנית","מאופקת","אופטימית","רצינית","טבעית","מודגשת","מוקד שירות","עדינה","אנרגטית","מאוזנת"];
+const SOUND_CATEGORIES = ["התראות","ממשק","משחקים","מדע בדיוני","אווירה","רטרו","קצב","טבע דיגיטלי","הצלחה","טלפון וכריזה"];
+const $ = id => document.getElementById(id);
+let reports = [], activeTab = Object.keys(APP_STRUCTURE)[1], pendingDelete = null, toastTimer = null;
+let openComposers = new Set(), draftImages = new Map();
+$("versionBadge").textContent = "גרסה " + APP_VERSION;
+$("footerVersion").textContent = APP_VERSION;
+function loadState(){try{const d=JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}");reports=Array.isArray(d.reports)?d.reports:[];$("reporter").value=d.reporter||"";}catch(e){reports=[]}}
+function persist(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify({schema:1,appVersion:APP_VERSION,reporter:$("reporter").value.trim(),reports}));return true}catch(e){notify("לא ניתן לשמור: אחסון הדפדפן מלא. נסה לצמצם תמונות או לייצא גיבוי.");return false}}
+function uid(){return (crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2))}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function dateText(v){return new Date(v).toLocaleString("he-IL",{dateStyle:"short",timeStyle:"short"})}
+function listFor(tab,item){return reports.filter(r=>r.tab===tab&&r.item===item).sort((a,b)=>a.createdAt-b.createdAt)}
+function notify(message,undo=false){$("toastText").textContent=message;$("undoDelete").hidden=!undo;$("toast").classList.add("show");clearTimeout(toastTimer);if(!undo)toastTimer=setTimeout(()=>$("toast").classList.remove("show"),4200)}
+function renderTabs(){const nav=$("tabs");nav.innerHTML="";Object.keys(APP_STRUCTURE).forEach(tab=>{const b=document.createElement("button");b.className="tabbtn"+(tab===activeTab?" active":"");b.textContent=tab;b.onclick=()=>{activeTab=tab;render()};nav.append(b)})}
+function render(){
+ renderTabs();$("tabTitle").textContent=activeTab;$("tabCount").textContent=APP_STRUCTURE[activeTab].length+" פריטים";
+ const host=$("items");host.innerHTML="";
+ APP_STRUCTURE[activeTab].forEach((item,index)=>{
+  const arr=listFor(activeTab,item),key=activeTab+"::"+item,group=document.createElement("article");
+  group.className="group"+(arr.length?"":" empty");
+  const head=document.createElement("div");head.className="grouphead";
+  const name=document.createElement("div");name.className="groupname";name.textContent=item;
+  const meta=document.createElement("span");meta.className="groupmeta";meta.textContent=arr.length?arr.length+" דיווחים":"ללא דיווחים";
+  const actions=document.createElement("div");actions.className="actions";
+  const fault=document.createElement("button");fault.className="smallbtn";fault.textContent="＋ תקלה";fault.onclick=()=>toggleComposer(key,"תקלה");
+  const improve=document.createElement("button");improve.className="smallbtn improve";improve.textContent="＋ שיפור";improve.onclick=()=>toggleComposer(key,"שיפור");
+  actions.append(fault,improve);head.append(name,meta,actions);group.append(head);
+  const composer=document.createElement("div");composer.className="composer";composer.id="composer-"+index;
+  if(openComposers.has(key)){composer.classList.add("open");buildComposer(composer,activeTab,item,key)}
+  group.append(composer);
+  if(arr.length){
+   const list=document.createElement("div");list.className="reports";
+   arr.forEach(report=>list.append(buildReport(report)));
+   group.append(list);
+  }
+  host.append(group);
+ });
+ updateSummary();
+}
+function toggleComposer(key,kind){if(openComposers.has(key)){openComposers.delete(key)}else{openComposers.add(key);draftImages.set(key,null);draftImages.set(key+"_kind",kind)}render();if(openComposers.has(key)){const ta=document.querySelector("#items .composer.open textarea");if(ta)ta.focus()}}
+function buildComposer(box,tab,item,key){
+ const kind=draftImages.get(key+"_kind")||"תקלה";
+ box.innerHTML='<h3>דיווח '+kind+' · '+esc(item)+'</h3><textarea placeholder="תאר מה קרה, מה ציפית שיקרה ומה התקבל בפועל..."></textarea><div class="pastehint">אפשר להדביק צילום מסך עם Ctrl+V בתוך תיבת הטקסט, או לבחור קובץ תמונה.</div><input type="file" accept="image/*" class="imageFile" hidden><div class="preview"></div><div class="composerfoot"><button class="btn ghost chooseImage">צרף צילום מסך</button><button class="btn primary saveReport">שמור דיווח</button><button class="btn ghost cancelReport">ביטול</button></div>';
+ const textarea=box.querySelector("textarea"),preview=box.querySelector(".preview"),file=box.querySelector(".imageFile");
+ function showImage(data){draftImages.set(key,data);preview.innerHTML="";if(data){const img=document.createElement("img");img.src=data;const remove=document.createElement("button");remove.textContent="הסר תמונה";remove.onclick=()=>{draftImages.set(key,null);preview.innerHTML=""};preview.append(img,remove)}}
+ textarea.addEventListener("paste",async e=>{const items=[...(e.clipboardData?.items||[])],imgItem=items.find(x=>x.type.startsWith("image/"));if(imgItem){e.preventDefault();try{showImage(await compressImage(imgItem.getAsFile()))}catch(err){notify("לא הצלחתי לקרוא את צילום המסך.")}}});
+ box.querySelector(".chooseImage").onclick=()=>file.click();
+ file.onchange=async()=>{if(file.files[0])try{showImage(await compressImage(file.files[0]))}catch(e){notify("לא ניתן לטעון את התמונה.")}};
+ box.querySelector(".cancelReport").onclick=()=>{openComposers.delete(key);draftImages.delete(key);draftImages.delete(key+"_kind");render()};
+ box.querySelector(".saveReport").onclick=()=>{
+  const text=textarea.value.trim();if(!text&&!draftImages.get(key)){notify("יש לכתוב תיאור או לצרף צילום מסך.");return}
+  const now=new Date().toISOString();reports.push({id:uid(),tab,item,kind,text,createdAt:now,appVersion:APP_VERSION,reporter:$("reporter").value.trim(),image:draftImages.get(key)||null});
+  if(!persist()){reports.pop();return}
+  openComposers.delete(key);draftImages.delete(key);draftImages.delete(key+"_kind");render();notify("הדיווח נשמר במחשב.");
+ };
+}
+async function compressImage(file){
+ if(!file)throw Error("missing image");
+ const img=await createImageBitmap(file),scale=Math.min(1,1280/img.width,1280/img.height),w=Math.max(1,Math.round(img.width*scale)),h=Math.max(1,Math.round(img.height*scale));
+ const canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;canvas.getContext("2d").drawImage(img,0,0,w,h);img.close?.();return canvas.toDataURL("image/jpeg",.72);
+}
+function buildReport(r){
+ const box=document.createElement("article");box.className="report";
+ const head=document.createElement("div");head.className="reporthead";
+ const kind=document.createElement("span");kind.className="kind"+(r.kind==="שיפור"?" improvement":"");kind.textContent=r.kind;
+ const title=document.createElement("span");title.className="reporttitle";title.textContent=r.text?(r.text.length>76?r.text.slice(0,76)+"…":r.text):"דיווח עם צילום מסך";
+ const date=document.createElement("span");date.className="reportdate";date.textContent=dateText(r.createdAt);
+ const tools=document.createElement("div");tools.className="reporttools";
+ const fold=document.createElement("button");fold.textContent="כיווץ";fold.onclick=()=>{body.hidden=!body.hidden;fold.textContent=body.hidden?"הרחבה":"כיווץ"};
+ const del=document.createElement("button");del.className="delete";del.textContent="מחק";del.onclick=()=>deleteReport(r.id);
+ tools.append(fold,del);head.append(kind,title,date,tools);
+ const body=document.createElement("div");body.className="reportbody";body.textContent=r.text||"";
+ if(r.image){const img=document.createElement("img");img.src=r.image;img.alt="צילום מסך מצורף";body.append(img)}
+ const meta=document.createElement("div");meta.style.cssText="color:#8b8491;font-size:10px;margin-top:8px";meta.textContent="מדווח: "+(r.reporter||"לא צוין")+" · גרסה: "+(r.appVersion||"לא ידועה")+" · "+dateText(r.createdAt);body.append(meta);
+ box.append(head,body);return box;
+}
+function deleteReport(id){const idx=reports.findIndex(r=>r.id===id);if(idx<0)return;pendingDelete={report:reports[idx],index:idx};reports.splice(idx,1);persist();render();notify("הדיווח נמחק.",true)}
+$("undoDelete").onclick=()=>{if(!pendingDelete)return;reports.splice(Math.min(pendingDelete.index,reports.length),0,pendingDelete.report);pendingDelete=null;persist();render();$("toast").classList.remove("show")};
+function updateSummary(){$("totalReports").textContent=reports.length;$("faultCount").textContent=reports.filter(r=>r.kind==="תקלה").length;$("improveCount").textContent=reports.filter(r=>r.kind==="שיפור").length;$("imageCount").textContent=reports.filter(r=>r.image).length}
+$("reporter").addEventListener("input",persist);
+function downloadBlob(blob,name){const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2500)}
+function backupData(){return {format:"arieh-voice-studio-issue-report",schema:1,appVersion:APP_VERSION,exportedAt:new Date().toISOString(),reporter:$("reporter").value.trim(),reports}}
+$("exportJson").onclick=()=>downloadBlob(new Blob([JSON.stringify(backupData(),null,2)],{type:"application/json"}),"arieh-voice-studio-דיווחים.json");
+$("importJson").onclick=()=>$("jsonFile").click();
+$("jsonFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!Array.isArray(data.reports))throw Error("קובץ הגיבוי אינו מכיל רשימת דיווחים תקינה.");const known=new Set(reports.map(r=>r.id));let added=0;data.reports.forEach(r=>{if(r&&r.id&&r.tab&&r.item&&!known.has(r.id)){reports.push(r);known.add(r.id);added++}});if(data.reporter&&!$("reporter").value)$("reporter").value=data.reporter;if(!persist())return;render();notify("הייבוא הושלם. נוספו "+added+" דיווחים חדשים; כפילויות דולגו.")}catch(err){notify("ייבוא נכשל: "+err.message)}finally{e.target.value=""}};
+$("exportHtml").onclick=()=>{
+ const data=JSON.stringify(backupData()).replace(/</g,"\\u003c");
+ const reportHtml='<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>דוח תקלות — Arieh Voice Studio</title><style>body{font-family:Arial,sans-serif;background:#f4f0e8;color:#201c2b;margin:0;padding:25px}main{max-width:1000px;margin:auto}h1{background:#201c2b;color:white;padding:24px;border-radius:18px}.tab{background:#fffefa;border:1px solid #ded8cd;border-radius:14px;padding:16px;margin:15px 0}.item{border-top:1px solid #e8e1d7;padding:10px 0}.report{background:#f8f5ef;border-radius:10px;padding:12px;margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}.meta{font-size:11px;color:#777181;margin-top:8px}.kind{font-weight:bold;color:#6245b5}img{display:block;max-width:100%;max-height:500px;margin-top:10px;border-radius:8px}</style><main><h1>דוח תקלות ושיפורים — Arieh Voice Studio</h1><p>גרסת התוכנה: '+APP_VERSION+' · הופק: '+new Date().toLocaleString("he-IL")+'</p><div id="content"></div></main><script type="application/json" id="payload">'+data+'</scr'+'ipt><script>const d=JSON.parse(document.getElementById("payload").textContent),root=document.getElementById("content");Object.entries(d.reports.reduce((a,r)=>((a[r.tab]??=[]).push(r),a),{})).forEach(([tab,rs])=>{const s=document.createElement("section");s.className="tab";const h=document.createElement("h2");h.textContent=tab;s.append(h);const grouped=rs.reduce((a,r)=>((a[r.item]??=[]).push(r),a),{});Object.entries(grouped).forEach(([item,list])=>{const box=document.createElement("div");box.className="item";const title=document.createElement("h3");title.textContent=item;box.append(title);list.forEach(r=>{const x=document.createElement("div");x.className="report";const k=document.createElement("span");k.className="kind";k.textContent=r.kind+" · ";x.append(k,document.createTextNode(r.text||"דיווח עם צילום מסך"));const m=document.createElement("div");m.className="meta";m.textContent="תאריך: "+new Date(r.createdAt).toLocaleString("he-IL")+" · מדווח: "+(r.reporter||"לא צוין")+" · גרסה: "+(r.appVersion||"לא ידועה");x.append(m);if(r.image){const im=document.createElement("img");im.src=r.image;im.alt="צילום מסך";x.append(im)}box.append(x)});s.append(box)});root.append(s)});if(!d.reports.length)root.textContent="אין דיווחים בקובץ זה.";</scr'+'ipt></html>';
+ downloadBlob(new Blob([reportHtml],{type:"text/html;charset=utf-8"}),"דוח_תקלות_Arieh_Voice_Studio.html");
+};
+loadState();render();
+</script>
+</body>
+</html>
